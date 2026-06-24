@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>超级白 - 恶搞封面</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-container {
+            width: 75vw;
+            height: 75vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .image-container img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+        audio {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img src="chaobaige.png" alt="超级白封面">
+    </div>
+
+    <audio id="bgm" loop autoplay>
+        <source src="chaobaige.m4a" type="audio/mp4">
+        您的浏览器不支持音频播放。
+    </audio>
+
+    <script>
+        // 自动播放音乐（处理浏览器自动播放限制）
+        window.onload = function() {
+            const audio = document.getElementById('bgm');
+
+            // 尝试自动播放
+            const playPromise = audio.play();
+
+            if (playPromise !== undefined) {
+                playPromise.catch(function(error) {
+                    // 如果自动播放被阻止，添加点击事件
+                    console.log('自动播放被阻止，等待用户交互');
+                    document.body.addEventListener('click', function() {
+                        audio.play();
+                    }, { once: true });
+                });
+            }
+        };
+    </script>
+</body>
+</html>
